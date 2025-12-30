@@ -1,0 +1,1986 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人类文明的产生过程 - 交互式学习</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f5efe6;
+            color: #333;
+            line-height: 1.6;
+            background-image: linear-gradient(to bottom, #f5efe6 0%, #e8dfca 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            opacity: 0.05;
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: #8b4513;
+            color: #f5efe6;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 6px 12px rgba(139, 69, 19, 0.3);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #a0522d;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1538370965046-79c0d6907d47?q=80&w=2069&auto=format&fit=crop');
+            background-size: cover;
+            opacity: 0.15;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            color: #f5deb3;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            font-weight: 300;
+            position: relative;
+            color: #d2b48c;
+        }
+        
+        .progress-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 25px 0 40px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .progress-bar {
+            width: 80%;
+            height: 12px;
+            background-color: #d2b48c;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: #8b4513;
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+        
+        .progress-text {
+            font-weight: bold;
+            color: #8b4513;
+            font-size: 1.1rem;
+            min-width: 100px;
+            text-align: center;
+        }
+        
+        .module {
+            background-color: rgba(255, 255, 255, 0.88);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(139, 69, 19, 0.15);
+            border-left: 8px solid #8b4513;
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .module:hover {
+            transform: translateY(-5px);
+        }
+        
+        .module-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px dashed #d2b48c;
+        }
+        
+        .module-number {
+            background-color: #8b4513;
+            color: #f5efe6;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .module-title {
+            font-size: 1.8rem;
+            color: #8b4513;
+            font-weight: 700;
+        }
+        
+        .module-subtitle {
+            font-size: 1.1rem;
+            color: #a0522d;
+            font-style: italic;
+            margin-top: 5px;
+        }
+        
+        .content-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 25px;
+        }
+        
+        .content-text {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 10px;
+        }
+        
+        .content-visual {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #f9f5eb;
+            padding: 20px;
+            border: 2px solid #d2b48c;
+        }
+        
+        .content-visual img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+            margin-bottom: 15px;
+            border: 1px solid #8b4513;
+        }
+        
+        .visual-title {
+            font-weight: bold;
+            color: #8b4513;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .interactive-area {
+            background-color: #f9f5eb;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 20px;
+            border: 2px dashed #d2b48c;
+        }
+        
+        .task-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            color: #8b4513;
+            font-size: 1.3rem;
+        }
+        
+        .task-title i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .drag-drop-area {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .drag-source, .drop-target {
+            min-height: 200px;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .drag-source {
+            background-color: #e8dfca;
+            border: 2px solid #8b4513;
+            width: 45%;
+            min-width: 250px;
+        }
+        
+        .drop-target {
+            background-color: #f5efe6;
+            border: 2px dashed #8b4513;
+            width: 45%;
+            min-width: 250px;
+        }
+        
+        .draggable-item {
+            background-color: #8b4513;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin: 10px;
+            cursor: grab;
+            display: inline-block;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .draggable-item:hover {
+            background-color: #a0522d;
+            transform: scale(1.05);
+        }
+        
+        .drop-zone {
+            min-height: 150px;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            background-color: rgba(139, 69, 19, 0.05);
+        }
+        
+        .map-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .region-card {
+            background-color: #f5efe6;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #d2b48c;
+        }
+        
+        .region-card:hover {
+            background-color: #e8dfca;
+            transform: translateY(-8px);
+            border-color: #8b4513;
+        }
+        
+        .region-card.active {
+            background-color: #8b4513;
+            color: white;
+            border-color: #a0522d;
+        }
+        
+        .region-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #8b4513;
+        }
+        
+        .region-card.active .region-icon {
+            color: #f5deb3;
+        }
+        
+        .region-info {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #f9f5eb;
+            border-radius: 10px;
+            border: 1px solid #8b4513;
+        }
+        
+        .region-info.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .btn {
+            background-color: #8b4513;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 5px;
+        }
+        
+        .btn:hover {
+            background-color: #a0522d;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(139, 69, 19, 0.3);
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        .btn-next {
+            background-color: #2e8b57;
+        }
+        
+        .btn-next:hover {
+            background-color: #3cb371;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        
+        .feedback {
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .feedback.correct {
+            background-color: rgba(46, 139, 87, 0.15);
+            border: 2px solid #2e8b57;
+            color: #2e8b57;
+        }
+        
+        .feedback.incorrect {
+            background-color: rgba(178, 34, 34, 0.15);
+            border: 2px solid #b22222;
+            color: #b22222;
+        }
+        
+        .sidebar {
+            position: fixed;
+            right: 20px;
+            top: 100px;
+            width: 280px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            z-index: 100;
+            border: 2px solid #8b4513;
+            display: none;
+        }
+        
+        .sidebar.active {
+            display: block;
+        }
+        
+        .knowledge-card {
+            background-color: #f5efe6;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 5px solid #8b4513;
+        }
+        
+        .knowledge-card h4 {
+            color: #8b4513;
+            margin-bottom: 10px;
+        }
+        
+        .toggle-sidebar {
+            position: fixed;
+            right: 20px;
+            top: 150px;
+            background-color: #8b4513;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 99;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .timeline {
+            display: flex;
+            overflow-x: auto;
+            margin: 30px 0;
+            padding-bottom: 20px;
+        }
+        
+        .timeline-item {
+            min-width: 180px;
+            background-color: #e8dfca;
+            border-radius: 10px;
+            padding: 20px;
+            margin-right: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #d2b48c;
+        }
+        
+        .timeline-item:hover {
+            background-color: #d2b48c;
+            transform: translateY(-5px);
+        }
+        
+        .timeline-item.active {
+            background-color: #8b4513;
+            color: white;
+            border-color: #a0522d;
+        }
+        
+        .timeline-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            color: #8b4513;
+            border-top: 2px dashed #d2b48c;
+            font-size: 0.9rem;
+        }
+        
+        .module-complete {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: #2e8b57;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .module.completed .module-complete {
+            opacity: 1;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .content-area {
+                flex-direction: column;
+            }
+            
+            .drag-drop-area {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .drag-source, .drop-target {
+                width: 100%;
+            }
+            
+            .sidebar {
+                position: static;
+                width: 100%;
+                margin-top: 30px;
+            }
+            
+            .toggle-sidebar {
+                display: none;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+        
+        /* 打印样式 */
+        @media print {
+            .interactive-area, .btn, .toggle-sidebar, .sidebar {
+                display: none !important;
+            }
+            
+            .module {
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="toggle-sidebar" id="toggleSidebar">
+        <i class="fas fa-book"></i>
+    </div>
+    
+    <div class="sidebar" id="knowledgeSidebar">
+        <h3 style="color: #8b4513; margin-bottom: 20px; text-align: center;">
+            <i class="fas fa-lightbulb"></i> 核心知识点
+        </h3>
+        <div class="knowledge-card">
+            <h4><i class="fas fa-seedling"></i> 关键作物</h4>
+            <p>西亚：大麦、小麦</p>
+            <p>中国：水稻、粟</p>
+            <p>中南美洲：玉米、南瓜</p>
+        </div>
+        <div class="knowledge-card">
+            <h4><i class="fas fa-people-arrows"></i> 社会分工类型</h4>
+            <p>农业与手工业分离</p>
+            <p>专门管理与文化创造</p>
+        </div>
+        <div class="knowledge-card">
+            <h4><i class="fas fa-landmark"></i> 国家形成标志</h4>
+            <p>政府、军队、监狱等强制机关</p>
+            <p>部落首领演变为国家统治者</p>
+        </div>
+        <div class="knowledge-card">
+            <h4><i class="fas fa-question-circle"></i> 常见问题</h4>
+            <p><strong>为什么农业产生后人类才定居？</strong><br>农业需要长期照料作物，人类需要固定居住地。</p>
+            <p><strong>奴隶制为什么是第一种剥削制度？</strong><br>奴隶主占有奴隶劳动的全部产品，奴隶仅获得维持生存的必需品。</p>
+        </div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-history"></i> 人类文明的产生过程</h1>
+            <p class="subtitle">探索从原始社会到早期文明的发展历程 - 交互式学习体验</p>
+        </header>
+        
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text">进度: <span id="progressText">0%</span></div>
+        </div>
+        
+        <div class="timeline">
+            <div class="timeline-item active" data-module="1">
+                <div class="timeline-icon"><i class="fas fa-campground"></i></div>
+                <h4>原始社会</h4>
+                <p>生存挑战</p>
+            </div>
+            <div class="timeline-item" data-module="2">
+                <div class="timeline-icon"><i class="fas fa-seedling"></i></div>
+                <h4>农业革命</h4>
+                <p>文明火种</p>
+            </div>
+            <div class="timeline-item" data-module="3">
+                <div class="timeline-icon"><i class="fas fa-hammer"></i></div>
+                <h4>社会分工</h4>
+                <p>多元发展</p>
+            </div>
+            <div class="timeline-item" data-module="4">
+                <div class="timeline-icon"><i class="fas fa-gem"></i></div>
+                <h4>阶级出现</h4>
+                <p>私有制产生</p>
+            </div>
+            <div class="timeline-item" data-module="5">
+                <div class="timeline-icon"><i class="fas fa-landmark"></i></div>
+                <h4>文明成熟</h4>
+                <p>国家与文字</p>
+            </div>
+        </div>
+        
+        <!-- 模块1：开篇引导 - 原始社会的"生存挑战" -->
+        <div class="module" id="module1">
+            <div class="module-complete">
+                <i class="fas fa-check"></i>
+            </div>
+            <div class="module-header">
+                <div class="module-number">1</div>
+                <div>
+                    <h2 class="module-title">原始社会的"生存挑战"</h2>
+                    <p class="module-subtitle">采集与渔猎时代 - 人类文明的起点</p>
+                </div>
+            </div>
+            
+            <div class="content-area">
+                <div class="content-text">
+                    <h3><i class="fas fa-fire"></i> 原始社会的生活状态</h3>
+                    <p>在原始社会时期，人类生产力极为低下，主要依靠采集野生植物果实和捕猎野生动物为生。这种生存方式具有极大的不确定性和不稳定性。</p>
+                    <p>由于没有固定的食物来源，原始人类需要不断迁徙，寻找新的食物资源。他们使用简单的打制石器作为工具，居住在山洞或简易的遮蔽处。</p>
+                    <p>这个时期的社会有两个核心特点：</p>
+                    <ul style="margin: 15px 0 15px 30px;">
+                        <li><strong>无私有财产</strong>：所有资源由部落成员共同拥有和分享</li>
+                        <li><strong>无阶级</strong>：部落成员之间基本平等，没有统治与被统治的关系</li>
+                    </ul>
+                    <p>这种生存方式虽然简单，但为后来农业和畜牧业的产生奠定了基础。原始人类通过长期的采集和狩猎实践，逐渐掌握了动植物的生长规律。</p>
+                </div>
+                <div class="content-visual">
+                    <div class="visual-title">原始人类生活场景</div>
+                    <!-- 这里可以替换为AI生成的原始人类生活图片 -->
+                    <div style="background-color: #e8dfca; height: 200px; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 15px;">
+                        <i class="fas fa-users" style="font-size: 4rem; color: #8b4513;"></i>
+                        <div style="margin-left: 20px; text-align: left;">
+                            <p><i class="fas fa-apple-alt"></i> 采集野果</p>
+                            <p><i class="fas fa-paw"></i> 围猎野兽</p>
+                            <p><i class="fas fa-campground"></i> 洞穴居住</p>
+                        </div>
+                    </div>
+                    <p>上图展示了原始人类的主要活动：采集植物果实、狩猎动物以及简单的社群生活。</p>
+                    <div style="display: flex; margin-top: 15px;">
+                        <div style="flex: 1; text-align: center; padding: 10px; background-color: #e8dfca; border-radius: 8px; margin-right: 10px;">
+                            <i class="fas fa-unlock" style="font-size: 2rem; color: #8b4513;"></i>
+                            <p>无私有财产</p>
+                        </div>
+                        <div style="flex: 1; text-align: center; padding: 10px; background-color: #e8dfca; border-radius: 8px;">
+                            <i class="fas fa-equals" style="font-size: 2rem; color: #8b4513;"></i>
+                            <p>无阶级社会</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="interactive-area">
+                <div class="task-title">
+                    <i class="fas fa-question-circle"></i> 互动思考：原始社会的生存挑战
+                </div>
+                <p>想象一下，如果你是原始社会的一员，仅靠采集和渔猎为生：</p>
+                <div style="margin: 20px 0;">
+                    <p><strong>问题：</strong>仅靠采集和渔猎，人类能稳定生存吗？如果遇到自然灾害，食物短缺该怎么办？</p>
+                    <div style="margin: 20px 0;">
+                        <button class="btn" onclick="showFeedback('不能稳定生存，需要寻找更稳定的食物来源', 1)">
+                            <i class="fas fa-exclamation-triangle"></i> 不能，需要更稳定食物来源
+                        </button>
+                        <button class="btn" onclick="showFeedback('可以勉强生存，但生活质量极低且风险高', 1)">
+                            <i class="fas fa-shield-alt"></i> 勉强可以，但风险很高
+                        </button>
+                    </div>
+                </div>
+                <div id="feedback1" class="feedback"></div>
+            </div>
+            
+            <div class="navigation">
+                <div></div>
+                <button class="btn btn-next" onclick="nextModule(1)">
+                    进入下一模块：农业革命 <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 模块2：文明的"火种" - 农业与畜牧业的产生 -->
+        <div class="module" id="module2" style="display: none;">
+            <div class="module-complete">
+                <i class="fas fa-check"></i>
+            </div>
+            <div class="module-header">
+                <div class="module-number">2</div>
+                <div>
+                    <h2 class="module-title">文明的"火种" - 农业与畜牧业的产生</h2>
+                    <p class="module-subtitle">从采集者到生产者 - 人类历史的重大转折</p>
+                </div>
+            </div>
+            
+            <div class="content-area">
+                <div class="content-text">
+                    <h3><i class="fas fa-tractor"></i> 农业革命：人类历史的转折点</h3>
+                    <p>随着对动植物生长规律的了解，人类开始有意识地培育植物和驯养动物，从而实现了从食物采集者到食物生产者的根本转变。</p>
+                    <p>这一转变最早发生在西亚地区（今中东地区），当地居民最早培植出大麦、小麦和豆类作物，并驯养了羊、猪和牛等动物。随后，世界其他地区也独立发展出了各自的农业体系：</p>
+                    <ul style="margin: 15px 0 15px 30px;">
+                        <li><strong>南亚</strong>：培育出芋头等作物</li>
+                        <li><strong>中国</strong>：培育出水稻和粟（小米）</li>
+                        <li><strong>中南美洲</strong>：培育出玉米和南瓜</li>
+                    </ul>
+                    <p>农业和畜牧业的产生带来了深远影响：</p>
+                    <ol style="margin: 15px 0 15px 30px;">
+                        <li>人类开始定居生活，不再需要频繁迁徙</li>
+                        <li>食物供应变得更加稳定可靠</li>
+                        <li>人口开始增长，社群规模扩大</li>
+                        <li>为手工业和专门化职业的出现奠定了基础</li>
+                    </ol>
+                </div>
+                <div class="content-visual">
+                    <div class="visual-title">农业起源区域图</div>
+                    <div class="map-container">
+                        <div class="region-card" onclick="showRegionInfo('westAsia')">
+                            <div class="region-icon"><i class="fas fa-globe-asia"></i></div>
+                            <h4>西亚地区</h4>
+                            <p>最早农业起源地</p>
+                        </div>
+                        <div class="region-card" onclick="showRegionInfo('eastAsia')">
+                            <div class="region-icon"><i class="fas fa-archway"></i></div>
+                            <h4>中国</h4>
+                            <p>水稻与粟的故乡</p>
+                        </div>
+                        <div class="region-card" onclick="showRegionInfo('southAsia')">
+                            <div class="region-icon"><i class="fas fa-leaf"></i></div>
+                            <h4>南亚</h4>
+                            <p>芋头等作物起源</p>
+                        </div>
+                        <div class="region-card" onclick="showRegionInfo('america')">
+                            <div class="region-icon"><i class="fas fa-mountain"></i></div>
+                            <h4>中南美洲</h4>
+                            <p>玉米与南瓜起源</p>
+                        </div>
+                    </div>
+                    
+                    <div id="westAsia" class="region-info">
+                        <h4><i class="fas fa-globe-asia"></i> 西亚地区</h4>
+                        <p><strong>培育作物：</strong>大麦、小麦、豆类</p>
+                        <p><strong>驯养动物：</strong>羊、猪、牛</p>
+                        <p><strong>历史意义：</strong>世界上最早的农业起源地，为人类文明发展奠定了基础。</p>
+                    </div>
+                    
+                    <div id="eastAsia" class="region-info">
+                        <h4><i class="fas fa-archway"></i> 中国</h4>
+                        <p><strong>培育作物：</strong>水稻（南方）、粟/小米（北方）</p>
+                        <p><strong>驯养动物：</strong>猪、狗、鸡</p>
+                        <p><strong>历史意义：</strong>独立发展出农业文明，形成了独特的东亚农耕文化。</p>
+                    </div>
+                    
+                    <div id="southAsia" class="region-info">
+                        <h4><i class="fas fa-leaf"></i> 南亚</h4>
+                        <p><strong>培育作物：</strong>芋头、香蕉、甘蔗</p>
+                        <p><strong>驯养动物：</strong>牛、大象</p>
+                        <p><strong>历史意义：</strong>发展出适合热带气候的农业体系。</p>
+                    </div>
+                    
+                    <div id="america" class="region-info">
+                        <h4><i class="fas fa-mountain"></i> 中南美洲</h4>
+                        <p><strong>培育作物：</strong>玉米、南瓜、马铃薯</p>
+                        <p><strong>驯养动物：</strong>羊驼、豚鼠</p>
+                        <p><strong>历史意义：</strong>独立发展出适应美洲环境的农业文明。</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="interactive-area">
+                <div class="task-title">
+                    <i class="fas fa-gamepad"></i> 互动任务：作物配对挑战
+                </div>
+                <p>将以下作物与它们的主要起源地区进行配对：</p>
+                
+                <div class="drag-drop-area">
+                    <div class="drag-source">
+                        <h4>作物列表</h4>
+                        <div class="draggable-item" draggable="true" data-crop="大麦" data-region="西亚">大麦</div>
+                        <div class="draggable-item" draggable="true" data-crop="水稻" data-region="中国">水稻</div>
+                        <div class="draggable-item" draggable="true" data-crop="玉米" data-region="中南美洲">玉米</div>
+                        <div class="draggable-item" draggable="true" data-crop="芋头" data-region="南亚">芋头</div>
+                    </div>
+                    
+                    <div class="drop-target">
+                        <h4>地区列表</h4>
+                        <div class="drop-zone" data-region="西亚">
+                            <p>西亚：<span id="westAsiaDrop"></span></p>
+                        </div>
+                        <div class="drop-zone" data-region="中国">
+                            <p>中国：<span id="chinaDrop"></span></p>
+                        </div>
+                        <div class="drop-zone" data-region="中南美洲">
+                            <p>中南美洲：<span id="americaDrop"></span></p>
+                        </div>
+                        <div class="drop-zone" data-region="南亚">
+                            <p>南亚：<span id="southAsiaDrop"></span></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn" onclick="checkCropPairing()">
+                        <i class="fas fa-check-circle"></i> 检查配对结果
+                    </button>
+                    <button class="btn" onclick="resetCropPairing()">
+                        <i class="fas fa-redo"></i> 重新开始
+                    </button>
+                </div>
+                
+                <div id="feedback2" class="feedback"></div>
+            </div>
+            
+            <div class="navigation">
+                <button class="btn" onclick="prevModule(2)">
+                    <i class="fas fa-arrow-left"></i> 返回上一模块
+                </button>
+                <button class="btn btn-next" onclick="nextModule(2)">
+                    进入下一模块：社会分工 <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 模块3：社会的"分工" - 从单一生产到多元发展 -->
+        <div class="module" id="module3" style="display: none;">
+            <div class="module-complete">
+                <i class="fas fa-check"></i>
+            </div>
+            <div class="module-header">
+                <div class="module-number">3</div>
+                <div>
+                    <h2 class="module-title">社会的"分工" - 从单一生产到多元发展</h2>
+                    <p class="module-subtitle">专业化与城市形成 - 文明推进的关键步骤</p>
+                </div>
+            </div>
+            
+            <div class="content-area">
+                <div class="content-text">
+                    <h3><i class="fas fa-people-carry"></i> 社会分工：文明发展的加速器</h3>
+                    <p>随着农业的发展，人类对生产工具和生活用品的需求不断提高。一些人开始从农业生产中分离出来，专门从事石器、陶器、纺织品等手工业生产，从而出现了农业和手工业的分工。</p>
+                    <p>社会分工带来了以下重要变化：</p>
+                    <ol style="margin: 15px 0 15px 30px;">
+                        <li><strong>生产效率提高</strong>：专业化使生产技能更加熟练</li>
+                        <li><strong>产品种类丰富</strong>：不同地区生产不同产品</li>
+                        <li><strong>交换贸易产生</strong>：不同地区的产品互通有无</li>
+                        <li><strong>早期城市形成</strong>：较大的居住点发展为贸易和手工业中心</li>
+                    </ol>
+                    <p>随着社会分工的深化，一部分人得以脱离直接的生产活动，专门从事管理、宗教祭祀和文化创造等工作。这为后来国家的形成和文字的产生奠定了基础。</p>
+                    <p>农耕生产需要人们定居生活，一些地理位置优越、人口较多的居住点逐渐扩大，形成了最早的城镇和城市。这些早期城市不仅是人口聚集地，也是手工业、贸易和文化的中心。</p>
+                </div>
+                <div class="content-visual">
+                    <div class="visual-title">社会分工发展流程图</div>
+                    <!-- 流程图可视化 -->
+                    <div style="position: relative; height: 300px; background-color: #f5efe6; border-radius: 10px; padding: 20px;">
+                        <div style="display: flex; justify-content: space-between; position: relative;">
+                            <div style="text-align: center; width: 20%;">
+                                <div style="background-color: #8b4513; color: white; padding: 15px; border-radius: 8px;">
+                                    <i class="fas fa-tractor"></i>
+                                    <p>农业发展</p>
+                                </div>
+                                <div style="height: 30px; width: 2px; background-color: #8b4513; margin: 10px auto;"></div>
+                            </div>
+                            
+                            <div style="text-align: center; width: 20%;">
+                                <div style="background-color: #8b4513; color: white; padding: 15px; border-radius: 8px;">
+                                    <i class="fas fa-tools"></i>
+                                    <p>手工业分离</p>
+                                </div>
+                                <div style="height: 30px; width: 2px; background-color: #8b4513; margin: 10px auto;"></div>
+                            </div>
+                            
+                            <div style="text-align: center; width: 20%;">
+                                <div style="background-color: #8b4513; color: white; padding: 15px; border-radius: 8px;">
+                                    <i class="fas fa-exchange-alt"></i>
+                                    <p>交换贸易</p>
+                                </div>
+                                <div style="height: 30px; width: 2px; background-color: #8b4513; margin: 10px auto;"></div>
+                            </div>
+                            
+                            <div style="text-align: center; width: 20%;">
+                                <div style="background-color: #8b4513; color: white; padding: 15px; border-radius: 8px;">
+                                    <i class="fas fa-city"></i>
+                                    <p>早期城市</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+                            <div style="width: 20%; text-align: center;">
+                                <p>需要更好的工具和用品</p>
+                            </div>
+                            <div style="width: 20%; text-align: center;">
+                                <p>专业化生产</p>
+                            </div>
+                            <div style="width: 20%; text-align: center;">
+                                <p>产品互通有无</p>
+                            </div>
+                            <div style="width: 20%; text-align: center;">
+                                <p>农耕文明的集中体现</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 30px;">
+                        <h4><i class="fas fa-user-tag"></i> 早期社会职业类型</h4>
+                        <div style="display: flex; justify-content: space-between; margin-top: 15px;">
+                            <div style="text-align: center; background-color: #e8dfca; padding: 15px; border-radius: 8px; width: 30%;">
+                                <i class="fas fa-seedling" style="font-size: 2rem; color: #8b4513;"></i>
+                                <p>农民</p>
+                            </div>
+                            <div style="text-align: center; background-color: #e8dfca; padding: 15px; border-radius: 8px; width: 30%;">
+                                <i class="fas fa-hammer" style="font-size: 2rem; color: #8b4513;"></i>
+                                <p>手工业者</p>
+                            </div>
+                            <div style="text-align: center; background-color: #e8dfca; padding: 15px; border-radius: 8px; width: 30%;">
+                                <i class="fas fa-balance-scale" style="font-size: 2rem; color: #8b4513;"></i>
+                                <p>商人</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="interactive-area">
+                <div class="task-title">
+                    <i class="fas fa-user-check"></i> 互动体验：职业角色扮演
+                </div>
+                <p>选择以下一种职业角色，了解他们在早期社会中的作用：</p>
+                
+                <div style="display: flex; justify-content: space-around; margin: 25px 0; flex-wrap: wrap;">
+                    <div class="role-card" onclick="selectRole('farmer')">
+                        <div class="role-icon" style="background-color: #2e8b57;">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <h4>农民</h4>
+                        <p>主要任务：种植作物，提供食物</p>
+                    </div>
+                    
+                    <div class="role-card" onclick="selectRole('craftsman')">
+                        <div class="role-icon" style="background-color: #8b4513;">
+                            <i class="fas fa-hammer"></i>
+                        </div>
+                        <h4>手工业者</h4>
+                        <p>主要任务：制作工具和用品</p>
+                    </div>
+                    
+                    <div class="role-card" onclick="selectRole('merchant')">
+                        <div class="role-icon" style="background-color: #a0522d;">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <h4>商人</h4>
+                        <p>主要任务：交换不同地区产品</p>
+                    </div>
+                </div>
+                
+                <div id="roleInfo" style="display: none; padding: 20px; background-color: #e8dfca; border-radius: 10px; margin-top: 20px;">
+                    <h4 id="roleTitle"></h4>
+                    <p id="roleDescription"></p>
+                    <div id="roleTask" style="margin-top: 15px;"></div>
+                    <button class="btn" style="margin-top: 15px;" onclick="completeRoleTask()">
+                        <i class="fas fa-check"></i> 完成任务
+                    </button>
+                </div>
+                
+                <div id="feedback3" class="feedback"></div>
+            </div>
+            
+            <div class="navigation">
+                <button class="btn" onclick="prevModule(3)">
+                    <i class="fas fa-arrow-left"></i> 返回上一模块
+                </button>
+                <button class="btn btn-next" onclick="nextModule(3)">
+                    进入下一模块：阶级出现 <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 模块4：阶级的"出现" - 私有制与剥削的产生 -->
+        <div class="module" id="module4" style="display: none;">
+            <div class="module-complete">
+                <i class="fas fa-check"></i>
+            </div>
+            <div class="module-header">
+                <div class="module-number">4</div>
+                <div>
+                    <h2 class="module-title">阶级的"出现" - 私有制与剥削的产生</h2>
+                    <p class="module-subtitle">社会分化与不平等 - 文明发展的双刃剑</p>
+                </div>
+            </div>
+            
+            <div class="content-area">
+                <div class="content-text">
+                    <h3><i class="fas fa-balance-scale-left"></i> 私有制与阶级：社会结构的根本变革</h3>
+                    <p>社会分工的发展和劳动生产率的提高，使人类在满足基本需要之外有了剩余产品。这为私有制和剥削的产生创造了条件。</p>
+                    <p>部落首领利用职权把一部分公共产品据为己有，私有制逐渐产生，社会开始分化为统治者和被统治者两大阶级。</p>
+                    
+                    <div style="background-color: #f9f5eb; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #8b4513;">
+                        <h4><i class="fas fa-link"></i> 阶级形成的逻辑链条</h4>
+                        <div style="display: flex; align-items: center; margin: 15px 0;">
+                            <div style="background-color: #8b4513; color: white; padding: 10px 15px; border-radius: 8px;">
+                                剩余产品出现
+                            </div>
+                            <div style="margin: 0 15px;"><i class="fas fa-arrow-right"></i></div>
+                            <div style="background-color: #8b4513; color: white; padding: 10px 15px; border-radius: 8px;">
+                                部落首领据为己有
+                            </div>
+                            <div style="margin: 0 15px;"><i class="fas fa-arrow-right"></i></div>
+                            <div style="background-color: #8b4513; color: white; padding: 10px 15px; border-radius: 8px;">
+                                私有制产生
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; margin: 15px 0;">
+                            <div style="background-color: #8b4513; color: white; padding: 10px 15px; border-radius: 8px;">
+                                社会分化为阶级
+                            </div>
+                            <div style="margin: 0 15px;"><i class="fas fa-arrow-right"></i></div>
+                            <div style="background-color: #8b4513; color: white; padding: 10px 15px; border-radius: 8px;">
+                                奴隶制出现
+                            </div>
+                            <div style="margin: 0 15px;"><i class="fas fa-arrow-right"></i></div>
+                            <div style="background-color: #8b4513; color: white; padding: 10px 15px; border-radius: 8px;">
+                                阶级对抗开始
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p>为争夺土地和资源，部落之间爆发战争，被征服者往往成为征服者的奴隶，奴隶制成为人类第一种剥削制度。奴隶反抗奴隶主的斗争，成为最早的阶级对抗形式。</p>
+                    
+                    <h4 style="margin-top: 25px;"><i class="fas fa-digging"></i> 考古证据：居住与墓葬的差异</h4>
+                    <p>考古发现表明，原始社会后期，人们居住的房屋和墓葬出现了明显区别：</p>
+                    <ul style="margin: 15px 0 15px 30px;">
+                        <li><strong>富人房屋</strong>：宽敞坚固，有多个房间</li>
+                        <li><strong>穷人房屋</strong>：狭小简陋，仅能容身</li>
+                        <li><strong>富人墓葬</strong>：随葬品丰富，有陶器、玉器、工具等</li>
+                        <li><strong>穷人墓葬</strong>：很少有或几乎没有随葬品</li>
+                    </ul>
+                    <p>这些差异直观地反映了社会阶级分化和贫富差距的出现。</p>
+                </div>
+                <div class="content-visual">
+                    <div class="visual-title">阶级分化对比图</div>
+                    
+                    <div style="display: flex; margin-bottom: 30px;">
+                        <div style="flex: 1; padding: 15px; background-color: #e8dfca; border-radius: 10px; margin-right: 10px;">
+                            <h4><i class="fas fa-crown"></i> 统治者/富人</h4>
+                            <div style="background-color: #f5efe6; padding: 15px; border-radius: 8px; margin-top: 10px;">
+                                <p><i class="fas fa-home"></i> <strong>居住：</strong>宽敞的房屋</p>
+                                <p><i class="fas fa-gem"></i> <strong>墓葬：</strong>丰富的随葬品</p>
+                                <p><i class="fas fa-utensils"></i> <strong>生活：</strong>享用剩余产品</p>
+                                <p><i class="fas fa-shield-alt"></i> <strong>地位：</strong>部落首领或贵族</p>
+                            </div>
+                        </div>
+                        
+                        <div style="flex: 1; padding: 15px; background-color: #e8dfca; border-radius: 10px;">
+                            <h4><i class="fas fa-user"></i> 被统治者/穷人</h4>
+                            <div style="background-color: #f5efe6; padding: 15px; border-radius: 8px; margin-top: 10px;">
+                                <p><i class="fas fa-home"></i> <strong>居住：</strong>狭小的房屋</p>
+                                <p><i class="fas fa-gem"></i> <strong>墓葬：</strong>很少或没有随葬品</p>
+                                <p><i class="fas fa-utensils"></i> <strong>生活：</strong>勉强维持生存</p>
+                                <p><i class="fas fa-shield-alt"></i> <strong>地位：</strong>普通部落成员或奴隶</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="background-color: #f5efe6; padding: 20px; border-radius: 10px; border: 2px solid #8b4513;">
+                        <h4><i class="fas fa-exclamation-triangle"></i> 奴隶制：第一种剥削制度</h4>
+                        <p>奴隶制的主要特点：</p>
+                        <ul style="margin: 10px 0 10px 20px;">
+                            <li>奴隶主完全占有奴隶的人身</li>
+                            <li>奴隶无偿为奴隶主劳动</li>
+                            <li>奴隶仅获得维持生存的必需品</li>
+                            <li>奴隶劳动的产品全部归奴隶主所有</li>
+                        </ul>
+                        <p>奴隶反抗奴隶主的斗争，成为人类历史上最早的阶级对抗形式。</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="interactive-area">
+                <div class="task-title">
+                    <i class="fas fa-brain"></i> 互动思考：历史发展的辩证思考
+                </div>
+                <p>私有制和阶级的出现，对人类社会来说是进步还是倒退？</p>
+                <p>请在下方输入你的观点（可以从不同角度思考）：</p>
+                
+                <div style="margin: 20px 0;">
+                    <textarea id="perspectiveInput" rows="4" style="width: 100%; padding: 15px; border-radius: 8px; border: 2px solid #d2b48c; font-size: 1rem; resize: vertical;" placeholder="请输入你的观点..."></textarea>
+                </div>
+                
+                <div style="text-align: center;">
+                    <button class="btn" onclick="submitPerspective()">
+                        <i class="fas fa-paper-plane"></i> 提交观点
+                    </button>
+                    <button class="btn" onclick="showDifferentPerspectives()">
+                        <i class="fas fa-eye"></i> 查看不同视角
+                    </button>
+                </div>
+                
+                <div id="perspectivesContainer" style="display: none; margin-top: 25px;">
+                    <h4><i class="fas fa-comments"></i> 不同角度的分析</h4>
+                    <div style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 15px;">
+                        <div style="flex: 1; min-width: 250px; background-color: rgba(46, 139, 87, 0.1); padding: 15px; border-radius: 8px; border-left: 5px solid #2e8b57;">
+                            <h5><i class="fas fa-thumbs-up"></i> 进步的角度</h5>
+                            <ul style="margin: 10px 0 10px 20px;">
+                                <li>推动了社会分工和管理体制的发展</li>
+                                <li>促进了文化、艺术和技术的进步</li>
+                                <li>为国家的形成和复杂社会组织奠定了基础</li>
+                            </ul>
+                        </div>
+                        
+                        <div style="flex: 1; min-width: 250px; background-color: rgba(178, 34, 34, 0.1); padding: 15px; border-radius: 8px; border-left: 5px solid #b22222;">
+                            <h5><i class="fas fa-thumbs-down"></i> 局限的角度</h5>
+                            <ul style="margin: 10px 0 10px 20px;">
+                                <li>产生了剥削和不平等的社会关系</li>
+                                <li>导致阶级矛盾和对抗的出现</li>
+                                <li>大多数人失去平等地位和自由</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div style="background-color: #f5efe6; padding: 20px; border-radius: 10px; margin-top: 20px;">
+                        <h5><i class="fas fa-balance-scale"></i> 辩证认识</h5>
+                        <p>历史发展往往是复杂的，私有制和阶级的出现既有推动社会进步的积极作用，也带来了剥削和不平等的消极影响。这种辩证关系体现了历史发展的复杂性。</p>
+                    </div>
+                </div>
+                
+                <div id="feedback4" class="feedback"></div>
+            </div>
+            
+            <div class="navigation">
+                <button class="btn" onclick="prevModule(4)">
+                    <i class="fas fa-arrow-left"></i> 返回上一模块
+                </button>
+                <button class="btn btn-next" onclick="nextModule(4)">
+                    进入下一模块：文明成熟 <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 模块5：文明的"成熟" - 国家与文字的诞生 -->
+        <div class="module" id="module5" style="display: none;">
+            <div class="module-complete">
+                <i class="fas fa-check"></i>
+            </div>
+            <div class="module-header">
+                <div class="module-number">5</div>
+                <div>
+                    <h2 class="module-title">文明的"成熟" - 国家与文字的诞生</h2>
+                    <p class="module-subtitle">制度与文化的形成 - 人类进入文明社会</p>
+                </div>
+            </div>
+            
+            <div class="content-area">
+                <div class="content-text">
+                    <h3><i class="fas fa-landmark"></i> 国家形成：阶级矛盾与战争的产物</h3>
+                    <p>在阶级矛盾和部落战争的双重作用下，人类社会逐渐出现了政府、军队和监狱等强制机关，国家开始形成。原来的部落首领，演变为阶级社会中国家的统治者。人类由此进入奴隶社会。</p>
+                    
+                    <div style="background-color: #f9f5eb; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #8b4513;">
+                        <h4><i class="fas fa-sitemap"></i> 国家形成的"双重作用"</h4>
+                        <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 15px;">
+                            <div style="flex: 1; min-width: 250px;">
+                                <div style="background-color: #8b4513; color: white; padding: 15px; border-radius: 8px; text-align: center;">
+                                    <i class="fas fa-user-friends"></i>
+                                    <h5>阶级矛盾</h5>
+                                </div>
+                                <div style="padding: 15px; text-align: center;">
+                                    <p>需要强制机关维护统治</p>
+                                    <div style="margin-top: 10px;">
+                                        <div style="background-color: #e8dfca; padding: 8px; border-radius: 5px; margin: 5px 0;">政府</div>
+                                        <div style="background-color: #e8dfca; padding: 8px; border-radius: 5px; margin: 5px 0;">监狱</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div style="flex: 1; min-width: 250px;">
+                                <div style="background-color: #8b4513; color: white; padding: 15px; border-radius: 8px; text-align: center;">
+                                    <i class="fas fa-fist-raised"></i>
+                                    <h5>部落战争</h5>
+                                </div>
+                                <div style="padding: 15px; text-align: center;">
+                                    <p>需要军队保护资源和领土</p>
+                                    <div style="margin-top: 10px;">
+                                        <div style="background-color: #e8dfca; padding: 8px; border-radius: 5px; margin: 5px 0;">军队</div>
+                                        <div style="background-color: #e8dfca; padding: 8px; border-radius: 5px; margin: 5px 0;">防御工事</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h4><i class="fas fa-scroll"></i> 文字产生：记事与管理的需要</h4>
+                    <p>随着社会复杂化和管理需要，文字应运而生。文字的产生主要有两个原因：</p>
+                    <ol style="margin: 15px 0 15px 30px;">
+                        <li><strong>记事需要</strong>：记录重要事件、宗教仪式、天文观测等</li>
+                        <li><strong>管理需要</strong>：记录税收、法律、财产、人口等管理信息</li>
+                    </ol>
+                    <p>文字的出现让知识、历史和经验得以记录和传承，是人类进入文明社会的重要标志。不同文明发展出了不同的文字系统：</p>
+                    <ul style="margin: 15px 0 15px 30px;">
+                        <li><strong>古埃及</strong>：象形文字</li>
+                        <li><strong>美索不达米亚</strong>：楔形文字</li>
+                        <li><strong>中国</strong>：甲骨文</li>
+                    </ul>
+                </div>
+                <div class="content-visual">
+                    <div class="visual-title">文明成熟标志图</div>
+                    
+                    <div style="margin-bottom: 30px;">
+                        <h4><i class="fas fa-chess-king"></i> 部落首领 → 国家统治者</h4>
+                        <div style="display: flex; align-items: center; justify-content: space-between; background-color: #e8dfca; padding: 20px; border-radius: 10px; margin-top: 10px;">
+                            <div style="text-align: center;">
+                                <div style="background-color: #8b4513; color: white; width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <p style="margin-top: 10px;">部落首领</p>
+                                <p>平等社会中的协调者</p>
+                            </div>
+                            
+                            <div><i class="fas fa-arrow-right" style="font-size: 2rem; color: #8b4513;"></i></div>
+                            
+                            <div style="text-align: center;">
+                                <div style="background-color: #8b4513; color: white; width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                                    <i class="fas fa-crown"></i>
+                                </div>
+                                <p style="margin-top: 10px;">国家统治者</p>
+                                <p>阶级社会中的权力中心</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4><i class="fas fa-font"></i> 早期文字系统</h4>
+                        <div style="display: flex; justify-content: space-between; margin-top: 15px; flex-wrap: wrap;">
+                            <div style="text-align: center; background-color: #f5efe6; padding: 15px; border-radius: 8px; margin-bottom: 15px; width: 32%; min-width: 150px;">
+                                <div style="font-size: 2.5rem; margin-bottom: 10px;">𓀠𓁶𓂀</div>
+                                <p><strong>埃及象形文字</strong></p>
+                                <p style="font-size: 0.9rem;">图画式文字系统</p>
+                            </div>
+                            
+                            <div style="text-align: center; background-color: #f5efe6; padding: 15px; border-radius: 8px; margin-bottom: 15px; width: 32%; min-width: 150px;">
+                                <div style="font-size: 2.5rem; margin-bottom: 10px;">𒀭𒆠𒂗𒄀</div>
+                                <p><strong>苏美尔楔形文字</strong></p>
+                                <p style="font-size: 0.9rem;">楔形符号文字系统</p>
+                            </div>
+                            
+                            <div style="text-align: center; background-color: #f5efe6; padding: 15px; border-radius: 8px; margin-bottom: 15px; width: 32%; min-width: 150px;">
+                                <div style="font-size: 2.5rem; margin-bottom: 10px;">甲骨文</div>
+                                <p><strong>中国甲骨文</strong></p>
+                                <p style="font-size: 0.9rem;">刻在龟甲兽骨上</p>
+                            </div>
+                        </div>
+                        
+                        <div style="background-color: #f5efe6; padding: 20px; border-radius: 10px; margin-top: 15px; border: 2px solid #8b4513;">
+                            <h5><i class="fas fa-lightbulb"></i> 文字的历史意义</h5>
+                            <p>文字的出现使得：</p>
+                            <ul style="margin: 10px 0 10px 20px;">
+                                <li>知识能够跨越时空传承</li>
+                                <li>复杂的社会管理成为可能</li>
+                                <li>历史记录和文化积累得以实现</li>
+                                <li>人类正式进入"有史"时期</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="interactive-area">
+                <div class="task-title">
+                    <i class="fas fa-tasks"></i> 互动总结：文明产生逻辑图
+                </div>
+                <p>请按照历史发展顺序，将以下文明产生环节拖动到正确位置：</p>
+                
+                <div class="drag-drop-area">
+                    <div class="drag-source">
+                        <h4>文明产生环节</h4>
+                        <div class="draggable-item" draggable="true" data-step="原始社会">原始社会</div>
+                        <div class="draggable-item" draggable="true" data-step="农业畜牧业">农业畜牧业</div>
+                        <div class="draggable-item" draggable="true" data-step="社会分工">社会分工</div>
+                        <div class="draggable-item" draggable="true" data-step="私有制">私有制</div>
+                        <div class="draggable-item" draggable="true" data-step="国家">国家</div>
+                        <div class="draggable-item" draggable="true" data-step="文字">文字</div>
+                    </div>
+                    
+                    <div class="drop-target">
+                        <h4>正确顺序</h4>
+                        <div class="drop-zone" id="timelineSequence" style="min-height: 250px;">
+                            <p>请将环节拖拽到这里排序</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn" onclick="checkSequence()">
+                        <i class="fas fa-check-circle"></i> 检查排序结果
+                    </button>
+                    <button class="btn" onclick="resetSequence()">
+                        <i class="fas fa-redo"></i> 重新排序
+                    </button>
+                </div>
+                
+                <div id="correctSequence" style="display: none; margin-top: 25px; padding: 20px; background-color: rgba(46, 139, 87, 0.1); border-radius: 10px; border: 2px solid #2e8b57;">
+                    <h4><i class="fas fa-check-circle"></i> 文明产生的完整逻辑链</h4>
+                    <div style="display: flex; align-items: center; flex-wrap: wrap; margin-top: 15px;">
+                        <div class="sequence-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h5>原始社会</h5>
+                                <p>生产力低下，无私有财产和阶级</p>
+                            </div>
+                        </div>
+                        
+                        <div class="sequence-arrow"><i class="fas fa-arrow-right"></i></div>
+                        
+                        <div class="sequence-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h5>农业畜牧业</h5>
+                                <p>文明产生的基础，提供稳定食物来源</p>
+                            </div>
+                        </div>
+                        
+                        <div class="sequence-arrow"><i class="fas fa-arrow-right"></i></div>
+                        
+                        <div class="sequence-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h5>社会分工</h5>
+                                <p>文明发展的动力，提高生产效率</p>
+                            </div>
+                        </div>
+                        
+                        <div class="sequence-arrow"><i class="fas fa-arrow-right"></i></div>
+                        
+                        <div class="sequence-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h5>私有制</h5>
+                                <p>社会分化的关键，产生阶级和剥削</p>
+                            </div>
+                        </div>
+                        
+                        <div class="sequence-arrow"><i class="fas fa-arrow-right"></i></div>
+                        
+                        <div class="sequence-step">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <h5>国家</h5>
+                                <p>文明成熟的制度保障，建立强制机关</p>
+                            </div>
+                        </div>
+                        
+                        <div class="sequence-arrow"><i class="fas fa-arrow-right"></i></div>
+                        
+                        <div class="sequence-step">
+                            <div class="step-number">6</div>
+                            <div class="step-content">
+                                <h5>文字</h5>
+                                <p>文明传承的工具，记录和管理社会</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="background-color: #f5efe6; padding: 20px; border-radius: 10px; margin-top: 25px;">
+                        <h5><i class="fas fa-question-circle"></i> 拓展思考：</h5>
+                        <p>结合今天的学习，你认为文明的产生需要哪些关键条件？</p>
+                        <div style="margin-top: 15px;">
+                            <textarea id="reflectionInput" rows="3" style="width: 100%; padding: 15px; border-radius: 8px; border: 2px solid #d2b48c; font-size: 1rem; resize: vertical;" placeholder="请在此输入你的思考..."></textarea>
+                        </div>
+                        <button class="btn" style="margin-top: 15px;" onclick="submitReflection()">
+                            <i class="fas fa-share-square"></i> 提交思考
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="feedback5" class="feedback"></div>
+            </div>
+            
+            <div class="navigation">
+                <button class="btn" onclick="prevModule(5)">
+                    <i class="fas fa-arrow-left"></i> 返回上一模块
+                </button>
+                <button class="btn btn-next" onclick="completeCourse()">
+                    <i class="fas fa-graduation-cap"></i> 完成课程
+                </button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>《人类文明的产生过程》交互式学习网页 - 高一历史课程辅助材料</p>
+            <p>© 2023 历史教育 | 设计遵循高一学生认知水平，兼顾知识准确性与趣味性</p>
+            <div style="margin-top: 15px;">
+                <button class="btn" style="padding: 8px 20px; font-size: 0.9rem;" onclick="window.print()">
+                    <i class="fas fa-print"></i> 打印本页
+                </button>
+                <button class="btn" style="padding: 8px 20px; font-size: 0.9rem;" onclick="location.reload()">
+                    <i class="fas fa-sync-alt"></i> 重新开始
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // 全局变量
+        let currentModule = 1;
+        let totalModules = 5;
+        let completedModules = new Set([1]);
+        
+        // 初始化函数
+        document.addEventListener('DOMContentLoaded', function() {
+            // 设置进度条
+            updateProgress();
+            
+            // 初始化时间轴点击事件
+            document.querySelectorAll('.timeline-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const moduleNum = parseInt(this.getAttribute('data-module'));
+                    goToModule(moduleNum);
+                });
+            });
+            
+            // 初始化拖拽功能
+            initDragAndDrop();
+            
+            // 初始化侧边栏切换
+            document.getElementById('toggleSidebar').addEventListener('click', function() {
+                const sidebar = document.getElementById('knowledgeSidebar');
+                sidebar.classList.toggle('active');
+            });
+            
+            // 点击侧边栏外部关闭
+            document.addEventListener('click', function(event) {
+                const sidebar = document.getElementById('knowledgeSidebar');
+                const toggleBtn = document.getElementById('toggleSidebar');
+                
+                if (!sidebar.contains(event.target) && !toggleBtn.contains(event.target)) {
+                    sidebar.classList.remove('active');
+                }
+            });
+        });
+        
+        // 更新进度条
+        function updateProgress() {
+            const progressFill = document.getElementById('progressFill');
+            const progressText = document.getElementById('progressText');
+            const progressPercent = Math.round((completedModules.size / totalModules) * 100);
+            
+            progressFill.style.width = `${progressPercent}%`;
+            progressText.textContent = `${progressPercent}%`;
+        }
+        
+        // 模块导航函数
+        function goToModule(moduleNum) {
+            // 隐藏所有模块
+            for (let i = 1; i <= totalModules; i++) {
+                document.getElementById(`module${i}`).style.display = 'none';
+                document.querySelector(`.timeline-item[data-module="${i}"]`).classList.remove('active');
+            }
+            
+            // 显示目标模块
+            document.getElementById(`module${moduleNum}`).style.display = 'block';
+            document.querySelector(`.timeline-item[data-module="${moduleNum}"]`).classList.add('active');
+            
+            // 更新当前模块
+            currentModule = moduleNum;
+            
+            // 标记已完成的模块
+            if (moduleNum <= Math.max(...Array.from(completedModules))) {
+                document.getElementById(`module${moduleNum}`).classList.add('completed');
+            } else {
+                document.getElementById(`module${moduleNum}`).classList.remove('completed');
+            }
+            
+            // 滚动到顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function nextModule(current) {
+            if (current < totalModules) {
+                completedModules.add(current);
+                completedModules.add(current + 1);
+                updateProgress();
+                goToModule(current + 1);
+            }
+        }
+        
+        function prevModule(current) {
+            if (current > 1) {
+                goToModule(current - 1);
+            }
+        }
+        
+        // 模块1反馈
+        function showFeedback(answer, moduleNum) {
+            const feedbackDiv = document.getElementById(`feedback${moduleNum}`);
+            
+            if (answer.includes('不能')) {
+                feedbackDiv.innerHTML = `
+                    <h4><i class="fas fa-check-circle"></i> 正确！</h4>
+                    <p>你的选择是正确的。原始社会依赖采集和渔猎，食物来源不稳定，遇到自然灾害时容易面临食物短缺危机。这种生存压力促使人类寻找更稳定的食物生产方式，从而为农业和畜牧业的产生提供了动力。</p>
+                    <p>接下来，让我们一起探索人类如何通过农业革命解决这一生存挑战。</p>
+                `;
+                feedbackDiv.className = 'feedback correct';
+            } else {
+                feedbackDiv.innerHTML = `
+                    <h4><i class="fas fa-lightbulb"></i> 再思考一下</h4>
+                    <p>虽然原始人类可以依靠采集和渔猎生存，但这种生存方式极不稳定，遇到自然灾害、气候变化或猎物减少时，整个社群都可能面临生存危机。这种不稳定性正是推动人类发展农业和畜牧业的重要动力。</p>
+                    <p>请点击上方"进入下一模块"按钮，继续探索人类如何解决这一挑战。</p>
+                `;
+                feedbackDiv.className = 'feedback incorrect';
+            }
+            
+            feedbackDiv.style.display = 'block';
+        }
+        
+        // 模块2交互功能
+        let draggedItem = null;
+        
+        function initDragAndDrop() {
+            const draggables = document.querySelectorAll('.draggable-item');
+            const dropZones = document.querySelectorAll('.drop-zone');
+            
+            draggables.forEach(item => {
+                item.addEventListener('dragstart', function(e) {
+                    draggedItem = this;
+                    setTimeout(() => {
+                        this.style.opacity = '0.4';
+                    }, 0);
+                });
+                
+                item.addEventListener('dragend', function() {
+                    setTimeout(() => {
+                        this.style.opacity = '1';
+                        draggedItem = null;
+                    }, 0);
+                });
+            });
+            
+            dropZones.forEach(zone => {
+                zone.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                    this.style.backgroundColor = 'rgba(139, 69, 19, 0.1)';
+                });
+                
+                zone.addEventListener('dragleave', function() {
+                    this.style.backgroundColor = '';
+                });
+                
+                zone.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    this.style.backgroundColor = '';
+                    
+                    if (draggedItem && draggedItem.draggable) {
+                        const crop = draggedItem.getAttribute('data-crop');
+                        const region = draggedItem.getAttribute('data-region');
+                        const targetRegion = this.getAttribute('data-region');
+                        
+                        // 检查是否是正确的区域
+                        if (region === targetRegion) {
+                            this.innerHTML = `<p>${targetRegion}：<strong>${crop}</strong></p>`;
+                            draggedItem.style.visibility = 'hidden';
+                        } else {
+                            // 反馈错误
+                            alert(`配对错误！${crop}不属于${targetRegion}地区。请再尝试一次。`);
+                        }
+                    }
+                });
+            });
+        }
+        
+        function showRegionInfo(regionId) {
+            // 隐藏所有区域信息
+            document.querySelectorAll('.region-info').forEach(info => {
+                info.classList.remove('active');
+            });
+            
+            // 移除所有区域卡片的active类
+            document.querySelectorAll('.region-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            // 显示选中的区域信息
+            document.getElementById(regionId).classList.add('active');
+            
+            // 高亮对应的区域卡片
+            event.currentTarget.classList.add('active');
+        }
+        
+        function checkCropPairing() {
+            const westAsia = document.getElementById('westAsiaDrop').innerHTML;
+            const china = document.getElementById('chinaDrop').innerHTML;
+            const america = document.getElementById('americaDrop').innerHTML;
+            const southAsia = document.getElementById('southAsiaDrop').innerHTML;
+            
+            let correctCount = 0;
+            
+            if (westAsia.includes('大麦')) correctCount++;
+            if (china.includes('水稻')) correctCount++;
+            if (america.includes('玉米')) correctCount++;
+            if (southAsia.includes('芋头')) correctCount++;
+            
+            const feedbackDiv = document.getElementById('feedback2');
+            
+            if (correctCount === 4) {
+                feedbackDiv.innerHTML = `
+                    <h4><i class="fas fa-check-circle"></i> 完美！全部配对正确</h4>
+                    <p>你成功掌握了各地区的主要农作物！</p>
+                    <p><strong>西亚</strong>：大麦、小麦 - 世界上最早的农业起源地</p>
+                    <p><strong>中国</strong>：水稻、粟 - 东亚农业文明的基石</p>
+                    <p><strong>中南美洲</strong>：玉米、南瓜 - 美洲独特农业体系的核心</p>
+                    <p><strong>南亚</strong>：芋头 - 适应热带气候的作物</p>
+                    <p>农业和畜牧业让人类有了稳定的食物来源，这为接下来的社会变化埋下了伏笔。</p>
+                `;
+                feedbackDiv.className = 'feedback correct';
+            } else {
+                feedbackDiv.innerHTML = `
+                    <h4><i class="fas fa-exclamation-triangle"></i> 还有改进空间</h4>
+                    <p>你配对了 ${correctCount}/4 个农作物。请记住：</p>
+                    <ul>
+                        <li><strong>大麦、小麦</strong> 起源于西亚地区</li>
+                        <li><strong>水稻</strong> 起源于中国</li>
+                        <li><strong>玉米</strong> 起源于中南美洲</li>
+                        <li><strong>芋头</strong> 起源于南亚</li>
+                    </ul>
+                    <p>点击"重新开始"按钮再试一次吧！</p>
+                `;
+                feedbackDiv.className = 'feedback incorrect';
+            }
+            
+            feedbackDiv.style.display = 'block';
+        }
+        
+        function resetCropPairing() {
+            // 重置所有放置区域
+            document.getElementById('westAsiaDrop').innerHTML = '';
+            document.getElementById('chinaDrop').innerHTML = '';
+            document.getElementById('americaDrop').innerHTML = '';
+            document.getElementById('southAsiaDrop').innerHTML = '';
+            
+            // 显示所有可拖拽项目
+            document.querySelectorAll('.draggable-item').forEach(item => {
+                item.style.visibility = 'visible';
+            });
+            
+            // 隐藏反馈
+            document.getElementById('feedback2').style.display = 'none';
+        }
+        
+        // 模块3交互功能
+        function selectRole(role) {
+            const roleInfo = document.getElementById('roleInfo');
+            const roleTitle = document.getElementById('roleTitle');
+            const roleDescription = document.getElementById('roleDescription');
+            const roleTask = document.getElementById('roleTask');
+            
+            roleInfo.style.display = 'block';
+            
+            if (role === 'farmer') {
+                roleTitle.innerHTML = '<i class="fas fa-seedling"></i> 农民角色';
+                roleDescription.textContent = '在早期社会中，农民负责种植作物，提供稳定的食物来源。农业的产生使人类从食物采集者转变为食物生产者。';
+                roleTask.innerHTML = `
+                    <p><strong>你的任务：</strong>种植足够的小麦，为10人的部落提供3个月的食物。</p>
+                    <div style="margin-top: 15px;">
+                        <button class="btn" onclick="completeTaskStep(1, 'farmer')">步骤1：选择肥沃的土地</button>
+                        <button class="btn" onclick="completeTaskStep(2, 'farmer')">步骤2：播种小麦种子</button>
+                        <button class="btn" onclick="completeTaskStep(3, 'farmer')">步骤3：灌溉和照料作物</button>
+                        <button class="btn" onclick="completeTaskStep(4, 'farmer')">步骤4：收获成熟的小麦</button>
+                    </div>
+                `;
+            } else if (role === 'craftsman') {
+                roleTitle.innerHTML = '<i class="fas fa-hammer"></i> 手工业者角色';
+                roleDescription.textContent = '手工业者专门制作石器、陶器、纺织品等工具和生活用品。社会分工使生产效率提高，产品更加精良。';
+                roleTask.innerHTML = `
+                    <p><strong>你的任务：</strong>为农民制作10把石锄和5个陶罐。</p>
+                    <div style="margin-top: 15px;">
+                        <button class="btn" onclick="completeTaskStep(1, 'craftsman')">步骤1：挑选合适的石材</button>
+                        <button class="btn" onclick="completeTaskStep(2, 'craftsman')">步骤2：打磨石锄的刃部</button>
+                        <button class="btn" onclick="completeTaskStep(3, 'craftsman')">步骤3：制作陶罐坯体</button>
+                        <button class="btn" onclick="completeTaskStep(4, 'craftsman')">步骤4：烧制陶罐使其坚固</button>
+                    </div>
+                `;
+            } else if (role === 'merchant') {
+                roleTitle.innerHTML = '<i class="fas fa-balance-scale"></i> 商人角色';
+                roleDescription.textContent = '商人负责在不同地区之间交换产品，使各地特产能够互通有无，促进了贸易和经济发展。';
+                roleTask.innerHTML = `
+                    <p><strong>你的任务：</strong>用10个陶罐交换20斤粮食和5张兽皮。</p>
+                    <div style="margin-top: 15px;">
+                        <button class="btn" onclick="completeTaskStep(1, 'merchant')">步骤1：了解各地产品需求</button>
+                        <button class="btn" onclick="completeTaskStep(2, 'merchant')">步骤2：运输陶罐到农业部落</button>
+                        <button class="btn" onclick="completeTaskStep(3, 'merchant')">步骤3：与农民协商交换条件</button>
+                        <button class="btn" onclick="completeTaskStep(4, 'merchant')">步骤4：将交换到的物品运回</button>
+                    </div>
+                `;
+            }
+            
+            // 滚动到角色信息区域
+            roleInfo.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        
+        let taskStepsCompleted = 0;
+        
+        function completeTaskStep(step, role) {
+            taskStepsCompleted++;
+            const feedbackDiv = document.getElementById('feedback3');
+            
+            if (taskStepsCompleted < 4) {
+                feedbackDiv.innerHTML = `
+                    <p><i class="fas fa-check"></i> 步骤${step}完成！请继续完成剩余步骤。</p>
+                `;
+                feedbackDiv.className = 'feedback correct';
+                feedbackDiv.style.display = 'block';
+            } else {
+                feedbackDiv.innerHTML = `
+                    <h4><i class="fas fa-check-circle"></i> 任务完成！</h4>
+                    <p>你成功完成了所有步骤！社会分工让不同职业的人能够专注于自己擅长的工作，从而提高了整个社会的生产效率。</p>
+                    <p>农民提供食物，手工业者制作工具，商人促进交换，这种分工合作让早期社会更加繁荣。</p>
+                `;
+                feedbackDiv.className = 'feedback correct';
+                feedbackDiv.style.display = 'block';
+                
+                // 重置步骤计数器
+                setTimeout(() => {
+                    taskStepsCompleted = 0;
+                }, 3000);
+            }
+        }
+        
+        function completeRoleTask() {
+            const feedbackDiv = document.getElementById('feedback3');
+            feedbackDiv.innerHTML = `
+                <h4><i class="fas fa-award"></i> 角色体验完成！</h4>
+                <p>通过体验不同职业，你理解了社会分工如何让生产效率提高，也让部分人能脱离生产从事其他工作。</p>
+                <p>这种分工是文明发展的重要推动力，为私有制、阶级和国家的产生奠定了基础。</p>
+            `;
+            feedbackDiv.className = 'feedback correct';
+            feedbackDiv.style.display = 'block';
+        }
+        
+        // 模块4交互功能
+        function submitPerspective() {
+            const input = document.getElementById('perspectiveInput').value;
+            const feedbackDiv = document.getElementById('feedback4');
+            
+            if (input.trim().length < 10) {
+                feedbackDiv.innerHTML = `
+                    <h4><i class="fas fa-exclamation-triangle"></i> 请输入更详细的观点</h4>
+                    <p>请至少输入10个字符来描述你的观点。</p>
+                `;
+                feedbackDiv.className = 'feedback incorrect';
+                feedbackDiv.style.display = 'block';
+                return;
+            }
+            
+            feedbackDiv.innerHTML = `
+                <h4><i class="fas fa-check-circle"></i> 观点已提交！</h4>
+                <p>感谢你分享的观点：</p>
+                <div style="background-color: rgba(139, 69, 19, 0.1); padding: 15px; border-radius: 8px; margin: 10px 0;">
+                    "${input}"
+                </div>
+                <p>历史发展往往是复杂的，没有简单的"对"或"错"。点击"查看不同视角"按钮，了解其他角度的分析。</p>
+            `;
+            feedbackDiv.className = 'feedback correct';
+            feedbackDiv.style.display = 'block';
+        }
+        
+        function showDifferentPerspectives() {
+            document.getElementById('perspectivesContainer').style.display = 'block';
+            
+            // 滚动到视角分析区域
+            document.getElementById('perspectivesContainer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        
+        // 模块5交互功能
+        function checkSequence() {
+            const sequenceZone = document.getElementById('timelineSequence');
+            const items = sequenceZone.querySelectorAll('.draggable-item');
+            
+            let correctOrder = ['原始社会', '农业畜牧业', '社会分工', '私有制', '国家', '文字'];
+            let userOrder = [];
+            
+            items.forEach(item => {
+                userOrder.push(item.getAttribute('data-step'));
+            });
+            
+            let isCorrect = true;
+            for (let i = 0; i < correctOrder.length; i++) {
+                if (userOrder[i] !== correctOrder[i]) {
+                    isCorrect = false;
+                    break;
+                }
+            }
+            
+            const feedbackDiv = document.getElementById('feedback5');
+            
+            if (isCorrect && items.length === 6) {
+                feedbackDiv.innerHTML = `
+                    <h4><i class="fas fa-check-circle"></i> 排序正确！</h4>
+                    <p>你成功将文明产生的环节按正确顺序排列！这反映了人类从原始社会逐步发展到文明社会的历史逻辑。</p>
+                `;
+                feedbackDiv.className = 'feedback correct';
+                feedbackDiv.style.display = 'block';
+                
+                // 显示完整的逻辑链
+                document.getElementById('correctSequence').style.display = 'block';
+                
+                // 标记模块完成
+                document.getElementById('module5').classList.add('completed');
+                completedModules.add(5);
+                updateProgress();
+            } else {
+                feedbackDiv.innerHTML = `
+                    <h4><i class="fas fa-exclamation-triangle"></i> 排序不正确</h4>
+                    <p>文明产生的正确顺序应该是：原始社会 → 农业畜牧业 → 社会分工 → 私有制 → 国家 → 文字。</p>
+                    <p>请再尝试一次，思考每个环节之间的逻辑关系。</p>
+                `;
+                feedbackDiv.className = 'feedback incorrect';
+                feedbackDiv.style.display = 'block';
+            }
+        }
+        
+        function resetSequence() {
+            const sequenceZone = document.getElementById('timelineSequence');
+            sequenceZone.innerHTML = '<p>请将环节拖拽到这里排序</p>';
+            
+            // 重新显示所有可拖拽项目
+            document.querySelectorAll('#module5 .draggable-item').forEach(item => {
+                item.style.visibility = 'visible';
+            });
+            
+            // 隐藏反馈和正确序列
+            document.getElementById('feedback5').style.display = 'none';
+            document.getElementById('correctSequence').style.display = 'none';
+        }
+        
+        function submitReflection() {
+            const input = document.getElementById('reflectionInput').value;
+            
+            if (input.trim().length < 10) {
+                alert('请至少输入10个字符来描述你的思考。');
+                return;
+            }
+            
+            alert('思考已提交！通过今天的学习，你理解了文明产生需要稳定的食物生产、社会分工、制度保障和文化传承等关键条件。');
+        }
+        
+        // 完成课程
+        function completeCourse() {
+            completedModules.add(5);
+            updateProgress();
+            
+            alert('恭喜你完成了《人类文明的产生过程》交互学习！\n\n你已经掌握了从原始社会到早期文明发展的完整历史逻辑。\n\n点击"确定"返回页面，你可以随时使用侧边栏的知识卡片库复习核心概念。');
+            
+            // 滚动到顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // 样式添加
+        const style = document.createElement('style');
+        style.textContent = `
+            .role-card {
+                text-align: center;
+                background-color: #f5efe6;
+                padding: 20px;
+                border-radius: 10px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                width: 30%;
+                min-width: 200px;
+                margin-bottom: 15px;
+                border: 2px solid #d2b48c;
+            }
+            
+            .role-card:hover {
+                transform: translateY(-8px);
+                background-color: #e8dfca;
+                border-color: #8b4513;
+            }
+            
+            .role-icon {
+                width: 70px;
+                height: 70px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto 15px;
+                color: white;
+                font-size: 2rem;
+            }
+            
+            .sequence-step {
+                display: flex;
+                align-items: center;
+                margin: 10px;
+                background-color: #f5efe6;
+                border-radius: 10px;
+                padding: 15px;
+                min-width: 150px;
+                border: 2px solid #d2b48c;
+            }
+            
+            .step-number {
+                background-color: #8b4513;
+                color: white;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: bold;
+                margin-right: 15px;
+                flex-shrink: 0;
+            }
+            
+            .step-content h5 {
+                margin: 0 0 5px 0;
+                color: #8b4513;
+            }
+            
+            .step-content p {
+                margin: 0;
+                font-size: 0.9rem;
+                color: #666;
+            }
+            
+            .sequence-arrow {
+                color: #8b4513;
+                font-size: 1.5rem;
+                margin: 0 5px;
+            }
+            
+            @media (max-width: 1100px) {
+                .sequence-step, .sequence-arrow {
+                    margin: 5px;
+                }
+                
+                .sequence-step {
+                    min-width: 130px;
+                }
+            }
+            
+            @media (max-width: 768px) {
+                .role-card {
+                    width: 100%;
+                }
+                
+                .sequence-step {
+                    width: 100%;
+                    margin: 5px 0;
+                }
+                
+                .sequence-arrow {
+                    transform: rotate(90deg);
+                    margin: 5px auto;
+                    display: block;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
